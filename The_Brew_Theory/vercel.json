@@ -1,0 +1,14 @@
+{
+  "builds": [
+    {
+      "src": "cafe_project/wsgi.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "cafe_project/wsgi.py"
+    }
+  ]
+}
