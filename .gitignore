@@ -2,5 +2,6 @@
 __pycache__/
 *.pyc
 .env
-db.sqlite3
+cafe_data.json
+cafe_app_data.json
 staticfiles/
