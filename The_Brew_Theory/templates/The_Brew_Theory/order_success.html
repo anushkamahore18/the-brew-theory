@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Confirmation</title>
+
+    <style>
+        body {
+            background: #f5eee5;
+            font-family: Arial;
+            padding: 30px;
+        }
+
+        .receipt {
+            background: white;
+            max-width: 600px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1, h2 {
+            color: #754c35;
+            text-align: center;
+        }
+
+        .line {
+            border-bottom: 1px dashed #aaa;
+            padding: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="receipt">
+
+    <h1>THE BREW THEORY</h1>
+
+    <h2>Order Confirmed!</h2>
+
+    <p>Order Number: {{ order.order_number }}</p>
+
+    <p>Customer: {{ order.customer_name }}</p>
+
+    <p>Phone: {{ order.phone }}</p>
+
+    <p>Order Type: {{ order.order_type }}</p>
+
+    {% if order.table_number %}
+        <p>Table Number: {{ order.table_number }}</p>
+    {% endif %}
+
+    <p>Date: {{ order.created_at }}</p>
+
+    <hr>
+
+    <h3>Order Details</h3>
+
+    {% for item in order.items.all %}
+
+        <div class="line">
+            {{ item.item_name }}
+            × {{ item.quantity }}
+
+            <span style="float:right;">
+                ₹{{ item.subtotal }}
+            </span>
+        </div>
+
+    {% endfor %}
+
+    <hr>
+
+    <p>Subtotal: ₹{{ subtotal }}</p>
+
+    <p>Tax: ₹{{ tax }}</p>
+
+    <h2>Grand Total: ₹{{ order.total_amount }}</h2>
+
+    <p style="text-align:center;">
+        Thank you for visiting The Brew Theory!
+    </p>
+
+    <p style="text-align:center;">
+        <a href="/">Back to Home</a>
+    </p>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout | The Brew Theory</title>
+    <style>
+        body {
+            background: #f5eee5;
+            font-family: Arial;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 600px;
+            padding: 30px;
+            margin: auto;
+            border-radius: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #754c35;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            cursor: pointer;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Checkout ☕</h1>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <h3>Order Summary</h3>
+
+    {% for item in items %}
+        <p>
+            {{ item.food.name }} × {{ item.quantity }}
+            = ₹{{ item.subtotal }}
+        </p>
+    {% endfor %}
+
+    <hr>
+
+    <p>Subtotal: ₹{{ subtotal }}</p>
+    <p>Tax (5%): ₹{{ tax }}</p>
+
+    <h2>Total: ₹{{ grand_total }}</h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label>Customer Name</label>
+        <input type="text"
+               name="customer_name"
+               required>
+
+        <label>Phone Number</label>
+        <input type="tel"
+               name="phone"
+               required>
+
+        <label>Order Type</label>
+
+        <select name="order_type" required>
+            <option value="">Select Order Type</option>
+            <option value="Dine In">Dine In</option>
+            <option value="Takeaway">Takeaway</option>
+        </select>
+
+        <label>Table Number (Dine In only)</label>
+
+        <input type="number"
+               name="table_number"
+               min="1">
+
+        <button type="submit">
+            Place Order
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

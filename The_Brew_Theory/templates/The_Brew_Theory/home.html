@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>The Brew Theory</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f5eee5;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .container {
+            background: skyblue;
+            padding: 30px;
+            width: 350px;
+            margin: auto;
+            border-radius: 15px;
+        }
+
+        select {
+            padding: 12px;
+            width: 100%;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+
+        h1 {
+            color: #754c35;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>THE BREW THEORY</h1>
+    <p>Good food. Great coffee. Better vibes.</p>
+
+    <h3>Explore Our Menu</h3>
+
+    <select id="menu">
+        <option value="">Select your food item</option>
+
+        {% for category in categories %}
+            <optgroup label="{{ category.name }}">
+
+                {% for item in category.items.all %}
+                    {% if item.is_available %}
+                    <option value="{{ item.id }}">
+                        {{ item.name }} - ₹{{ item.price }}
+                    </option>
+                    {% endif %}
+                {% endfor %}
+
+            </optgroup>
+        {% endfor %}
+
+    </select>
+
+</div>
+
+</body>
+</html>
+
+<h3>Explore Our Menu</h3>
+
+{% for category in categories %}
+
+    <h2>{{ category.name }}</h2>
+
+    {% for item in category.items.all %}
+
+        {% if item.is_available %}
+
+            <div style="margin:20px;">
+
+                <h3>{{ item.name }}</h3>
+
+                <p>₹{{ item.price }}</p>
+
+                <form method="POST"
+                action="{% url 'add_to_cart' item.id %}">
+
+                    {% csrf_token %}
+
+                    <input type="number"
+                           name="quantity"
+                           value="1"
+                           min="1"
+                           max="50">
+
+                    <button type="submit">
+                        Add to Cart
+                    </button>
+
+                </form>
+
+            </div>
+
+        {% endif %}
+
+    {% endfor %}
+
+{% endfor %}
+
+<br>
+
+<a href="{% url 'cart' %}">
+    View My Cart 🛒
+</a>
+

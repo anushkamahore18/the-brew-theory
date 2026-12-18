@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Cart | The Brew Theory</title>
+    <style>
+        body {
+            background: #f5eee5;
+            font-family: Arial;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 750px;
+            margin: auto;
+        }
+
+        button {
+            background: #754c35;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        a {
+            color: #754c35;
+        }
+
+        .item {
+            padding: 15px 0;
+            border-bottom: 1px solid #ddd;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Your Cart 🛒</h1>
+
+    {% for item in items %}
+
+    <div class="item">
+
+        <h3>{{ item.food.name }}</h3>
+
+        <p>Price: ₹{{ item.food.price }}</p>
+
+        <p>Subtotal: ₹{{ item.subtotal }}</p>
+
+        <form method="POST"
+        action="{% url 'update_cart' item.food.id %}">
+
+            {% csrf_token %}
+
+            <input type="number"
+                   name="quantity"
+                   value="{{ item.quantity }}"
+                   min="1"
+                   max="50">
+
+            <button type="submit">Update</button>
+
+        </form>
+
+        <form method="POST"
+        action="{% url 'remove_from_cart' item.food.id %}">
+
+            {% csrf_token %}
+
+            <button type="submit">Remove</button>
+
+        </form>
+
+    </div>
+
+    {% empty %}
+
+        <p>Your cart is empty!</p>
+
+    {% endfor %}
+
+    <h2>Total: ₹{{ total }}</h2>
+
+    <a href="/">Continue Shopping</a>
+
+    {% if items %}
+        <br><br>
+        <a href="{% url 'checkout' %}">
+            Proceed to Checkout
+        </a>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
